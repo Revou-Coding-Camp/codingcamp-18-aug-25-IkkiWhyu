@@ -3,35 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RevouProject</title>
-
-    <!-- CSS External -->
-    <link rel="stylesheet" href="css/stylesheet.css">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Website To-do-List</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
 </head>
+<body class="text-white">
+    <!-- Glass Overlay -->
+    <div class="glass-overlay"></div>
 
-<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Enhanced Header -->
+        <div class="header">
+            <h1 class="header-title">My To-do-List</h1>
+            <p class="header-subtitle">Organize your day with style and efficiency</p>
+            <div class="header-date" id="currentDate"></div>
+        </div>
 
-    <!-- Hero Website -->
-    <header>
-        <h1 class="text-[90px] font-bold">Welcome to My Todo List</h1>
-    </header>
+        <!-- Enhanced Stats Grid -->
+        <div class="stats-grid">
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-number" id="totalTasks">0</div>
+                        <div class="metric-label">Total Tasks</div>
+                    </div>
+                    <div class="metric-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-number" id="pendingTasks">0</div>
+                        <div class="metric-label">Pending</div>
+                    </div>
+                    <div class="metric-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-number" id="completedTasks">0</div>
+                        <div class="metric-label">Completed</div>
+                    </div>
+                    <div class="metric-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-content">
+                    <div class="metric-info">
+                        <div class="metric-number" id="overdueTasks">0</div>
+                        <div class="metric-label">Overdue</div>
+                    </div>
+                    <div class="metric-icon">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <!-- Main Content, True List Form, List Todo -->
-    <main>
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left Panel - Add Task Form -->
+            <div class="left-panel">
+                <!-- Add Task Form -->
+                <div class="glass-card form-card">
+                    <h2 class="card-title">✨ Create New Task</h2>
+                    <form id="todoForm" class="task-form">
+                        <div class="form-group">
+                            <label for="todoInput" class="form-label">📝 Task Description</label>
+                            <input type="text" id="todoInput" class="input-field" placeholder="What needs to be accomplished?">
+                            <div id="todoError" class="error-message" style="display: none;"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dateInput" class="form-label">📅 Due Date</label>
+                            <input type="date" id="dateInput" class="input-field">
+                            <div id="dateError" class="error-message" style="display: none;"></div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Add Task</span>
+                        </button>
+                    </form>
+                </div>
 
-    </main>
-    <fotter>
-        <span>&copy; 2025 Rifki Wahyu. All rights reserved.</span>
-    </footer>
+                <!-- Progress Card -->
+                <div class="glass-card progress-card">
+                    <h3 class="card-subtitle">🎯 Today's Progress</h3>
+                    <div class="progress-info">
+                        <div class="progress-text">
+                            <span class="progress-label">Completion Rate</span>
+                            <span class="progress-percent" id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="progress-stat">
+                                <span class="stat-value" id="completedCount">0</span>
+                                <span class="stat-label">Done</span>
+                            </div>
+                            <div class="progress-stat">
+                                <span class="stat-value" id="remainingCount">0</span>
+                                <span class="stat-label">Remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Right Panel - Tasks List -->
+            <div class="right-panel">
+                <div class="glass-card tasks-card">
+                    <div class="tasks-header">
+                        <h2 class="card-title">🗂 Task Management</h2>
+                        <div class="tasks-count">
+                            <span id="filteredCount">0</span> tasks
+                        </div>
+                    </div>
 
+                    <!-- Filter Buttons -->
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">🌟 All Tasks</button>
+                        <button class="filter-btn" data-filter="pending">⏳ Pending</button>
+                        <button class="filter-btn" data-filter="completed">✅ Completed</button>
+                        <button class="filter-btn" data-filter="today">📍 Due Today</button>
+                        <button class="filter-btn" data-filter="overdue">🚨 Overdue</button>
+                    </div>
 
+                    <!-- Todo List -->
+                    <div id="todoList" class="todo-list">
+                        <!-- Todo items will be added here dynamically -->
+                    </div>
 
+                    <!-- Empty State -->
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <div class="empty-icon">🎉</div>
+                        <h3 class="empty-title">All clear!</h3>
+                        <p class="empty-subtitle">No tasks found. Time to create something amazing!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- JS External -->
-    <script src="js/script.js"></script>
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
